@@ -1,0 +1,55 @@
+batch_size: 32
+epoch: 200
+learning_rate: 1e-4
+num_point: 1024
+gpu: 0
+optimizer: Adam
+weight_decay: 1e-4
+normal: False
+num_class: 4
+# 输入维度：3为XYZ坐标，6为XYZ+RGB，6为XYZ+法向量
+input_dim: 3  # 修改为6以支持XYZ+RGB数据
+# 训练模式开关：True为训练模式，False为仅测试模式
+trainable: True
+
+# 对比学习损失权重
+lambda_contrast: 0.1
+
+# 损失函数配置
+loss_function:
+  # 损失函数类型: "contrastive" (对比学习) 或 "weighted_ce" (加权交叉熵)
+  type: "weighted_ce"  # 使用加权交叉熵损失函数
+  # 是否在分类损失部分使用加权交叉熵 (仅当type为contrastive时有效)
+  use_weighted_cls_loss: true
+
+# 数据增强配置
+data_augmentation:
+  # 是否启用数据增强
+  enabled: false
+  # 是否在模型内部应用数据增强
+  apply_in_model: false
+
+# 多尺度采样参数
+npoint_list: [512, 256, 128]  # 不同尺度下的采样点数
+nsample_list: [32, 32, 32]    # 对应的邻域点数
+
+defaults:
+  - model: Menghao
+
+data:
+  # 在 dataset.py 中您创建的类名
+  name: MangroveDataset
+  # 数据集根目录
+  root: data/Mangrove/
+
+
+
+hydra:
+  run:
+    # dir: log/cls_mangrove/${model.name}
+    # 添加时间戳
+    dir: log/${data.name}/${model.name}/${now:%Y-%m-%d_%H-%M-%S}
+
+  sweep:
+    dir: log/cls
+    subdir: ${model.name}
