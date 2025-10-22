@@ -14,7 +14,7 @@
 
 ## 📋 Project Overview
 
-This project presents **PTC_ours_improve**, a deep learning framework designed to address the key challenges of point cloud classification. This method is built upon a novel architecture integrating multi-stage attention fusion and a class token mechanism.
+This project presents **MangroveNet-MSAT**, a deep learning framework designed to address the key challenges of point cloud classification. This method is built upon a novel architecture integrating multi-stage attention fusion and a class token mechanism.
 
 The framework is designed to effectively extract and fuse both local geometric features and global semantic information from complex point cloud data. The model employs a hierarchical feature extraction architecture. At the input stage, robust data augmentation strategies (including random dropout, scaling, translation, and rotation) are utilized to enhance model generalization and robustness.
 
